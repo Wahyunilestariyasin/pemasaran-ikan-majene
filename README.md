@@ -48,7 +48,8 @@ php artisan key:generate
 php artisan migrate
 php artisan storage:link   # agar foto ikan dapat diakses
 npm install
-npm run dev                # atau: npm run build
+npm run build
+php artisan optimize:clear
 php artisan serve
 ```
 
@@ -62,4 +63,3 @@ Foto ikan disimpan di `storage/app/public`, sehingga `php artisan storage:link` 
 - Membuka `/` langsung masuk dashboard: sesi login lama masih tersimpan. Logout atau hapus cookie sesi.
 - Foto ikan tidak muncul: jalankan `php artisan storage:link`.
 
-## Lisensi
