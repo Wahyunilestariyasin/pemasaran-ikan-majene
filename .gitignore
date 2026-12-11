@@ -1,0 +1,66 @@
+# ======================================================================
+# Pendekatan "daftar putih": semua diabaikan, hanya yang penting dilacak.
+# Aman disebarkan: tanpa .env, sesi, cache, upload, vendor, node_modules.
+# ======================================================================
+/*
+
+# --- File konfigurasi & dokumentasi di root ---
+!/.gitignore
+!/.gitattributes
+!/.editorconfig
+!/.env.example
+!/.npmrc
+!/README.md
+!/artisan
+!/composer.json
+!/composer.lock
+!/package.json
+!/package-lock.json
+!/phpunit.xml
+!/vite.config.js
+
+# --- Kode & sumber aplikasi ---
+!/app/
+!/bootstrap/
+!/config/
+!/database/
+!/docs/
+!/lang/
+!/public/
+!/resources/
+!/routes/
+!/storage/
+!/tests/
+
+# bootstrap: hanya file inti, cache dibuat ulang otomatis
+/bootstrap/*
+!/bootstrap/app.php
+!/bootstrap/providers.php
+!/bootstrap/cache/
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+
+# database: database SQLite lokal tidak ikut
+*.sqlite
+*.sqlite-journal
+
+# public: hanya file bawaan Laravel, bukan hasil build/upload
+/public/*
+!/public/.htaccess
+!/public/favicon.ico
+!/public/index.php
+!/public/robots.txt
+
+# storage: simpan kerangka folder saja (.gitkeep), isinya (sesi, cache,
+# view terkompilasi, log, foto unggahan) tidak ikut
+/storage/**
+!/storage/**/
+!/storage/**/.gitkeep
+
+# --- Sisa hal yang tidak boleh ikut di mana pun ---
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
