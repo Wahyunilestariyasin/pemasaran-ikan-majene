@@ -10,8 +10,10 @@
     @vite(['resources/css/app.css'])
 </head>
 
-<body class="page-home">
-    @include('partials.navbar')
+<body class="{{ request()->routeIs('home') ? 'page-home' : '' }}">
+    @if (!request()->routeIs('home'))
+        @include('partials.navbar')
+    @endif
 
     @if (session('success') || session('error') || $errors->any())
         <div class="container mt-3">@include('partials.alerts')</div>
@@ -19,14 +21,21 @@
 
     @yield('content')
 
+  @if (!request()->routeIs('home'))
     <footer>
         <div class="container text-center">
-            <h5 class="fw-bold"><i class="bi bi-water"></i> Pemasaran Ikan Pesisir Majene</h5>
+            <h5 class="fw-bold">
+                <i class="bi bi-water"></i> Pemasaran Ikan Pesisir Majene
+            </h5>
             <p>Sistem Informasi Pemasaran Ikan Berbasis Web</p>
             <hr class="border-light">
-            <small>&copy; {{ date('Y') }} Pemasaran Ikan Pesisir Majene. Seluruh hak cipta dilindungi.</small>
+            <small>
+                &copy; {{ date('Y') }} Pemasaran Ikan Pesisir Majene.
+                Seluruh hak cipta dilindungi.
+            </small>
         </div>
     </footer>
+  @endif
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')

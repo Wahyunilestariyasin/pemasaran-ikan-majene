@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Mail;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IkanController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PenggunaController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/pilih-peran', [HomeController::class, 'pilihPeran'])->name('pilih-peran');
 Route::get('/katalog', [IkanController::class, 'index'])->name('katalog');
 Route::get('/ikan/{ikan}', [IkanController::class, 'show'])->name('ikan.show');
 
@@ -22,6 +24,10 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.process');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::get('/register/verify', [AuthController::class, 'showVerifyRegistrationOtp'])->name('register.otp.show');
+    Route::post('/register/verify', [AuthController::class, 'verifyRegistrationOtp'])->name('register.otp.verify');
+    Route::post('/register/resend-otp', [AuthController::class, 'resendRegistrationOtp'])->name('register.otp.resend');
+    Route::get('/register/success', [AuthController::class, 'showRegisterSuccess'])->name('register.success');
     Route::get('/register/pengelola', [AuthController::class, 'showRegisterPengelola'])->name('register.pengelola');
     Route::post('/register/pengelola', [AuthController::class, 'registerPengelola'])->name('register.pengelola.process');
     Route::post('/register', [AuthController::class, 'register'])->name('register.process');
@@ -67,4 +73,16 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::patch('/pengguna/{pengguna}/setujui', [PenggunaController::class, 'approve'])->name('pengguna.approve');
     Route::patch('/pengguna/{pengguna}/tolak', [PenggunaController::class, 'reject'])->name('pengguna.reject');
     Route::patch('/pengguna/{pengguna}/toggle', [PenggunaController::class, 'toggle'])->name('pengguna.toggle');
+});
+
+Route::get('/test-email', function () {
+    Mail::raw(
+        'Pengujian email dari Sistem Pemasaran Ikan Pesisir Majene berhasil.',
+        function ($message) {
+            $message->to('tesappdanweb@gmail.com')
+                ->subject('Tes Email Ikan Majene');
+        }
+    );
+
+    return 'Email berhasil dikirim oleh Laravel.';
 });

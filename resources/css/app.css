@@ -592,3 +592,746 @@ body.page-dashboard-pembeli::after {
 .foto-placeholder {
   height: 300px;
 }
+
+/* ==========================================
+   REGISTRASI PEMBELI - DESAIN PDF HALAMAN 18
+   ========================================== */
+
+body.register-design {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 20px 60px;
+    background: #faf7f3;
+    font-family: 'Poppins', sans-serif;
+    color: #18313b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.register-brand {
+    color: #3c5f7e;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 28px;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 746px;
+    padding: 32px 50px 48px;
+    background: #ffffff;
+    border-radius: 14px;
+}
+
+.register-container h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 3px;
+    color: #18313b;
+}
+
+.register-description {
+    font-size: 16px;
+    color: #71818a;
+    margin-bottom: 26px;
+}
+
+.register-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 26px;
+    row-gap: 22px;
+}
+
+.register-field {
+    min-width: 0;
+}
+
+.register-field label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.register-field input {
+    width: 100%;
+    height: 55px;
+    box-sizing: border-box;
+    padding: 0 19px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: #f2f5f6;
+    font-family: inherit;
+    font-size: 16px;
+    color: #18313b;
+    outline: none;
+}
+
+.register-field input::placeholder {
+    color: #91a0a7;
+}
+
+.register-field input:focus {
+    border-color: #3c5f7e;
+    background: #ffffff;
+}
+
+.register-field input.field-error {
+    background: #fdebec;
+    border-color: transparent;
+}
+
+.error-message {
+    display: block;
+    color: #c52c20;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.register-submit {
+    width: 100%;
+    height: 59px;
+    margin-top: 59px;
+    border: none;
+    border-radius: 10px;
+    background: #3c5f7e;
+    color: white;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.register-submit:hover {
+    background: #304f6b;
+}
+
+.register-login {
+    text-align: center;
+    margin-top: 17px;
+    color: #3c5f7e;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.register-login a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.register-login a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    body.register-design {
+        padding: 25px 15px;
+    }
+
+    .register-container {
+        padding: 28px 22px;
+    }
+
+    .register-container h1 {
+        font-size: 23px;
+    }
+
+    .register-grid {
+        grid-template-columns: 1fr;
+        row-gap: 17px;
+    }
+
+    .register-submit {
+        margin-top: 30px;
+    }
+}
+
+/* HALAMAN AKUN BERHASIL DIBUAT */
+
+.register-success-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 20px;
+    background: #faf7f3;
+    font-family: 'Poppins', sans-serif;
+    color: #18313b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.success-brand {
+    color: #3c5f7e;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 155px;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 730px;
+    min-height: 480px;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 14px;
+    padding: 50px 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.success-icon {
+    width: 83px;
+    height: 83px;
+    border-radius: 50%;
+    background: #e2f4e8;
+    color: #20a35b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 43px;
+    margin-bottom: 32px;
+}
+
+.success-card h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.success-card p {
+    max-width: 510px;
+    color: #71818a;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 54px;
+}
+
+.success-button {
+    width: 375px;
+    max-width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    background: #3c5f7e;
+    color: white;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.success-button:hover {
+    background: #304f6b;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .success-brand {
+        margin-bottom: 80px;
+    }
+
+    .success-card {
+        min-height: auto;
+        padding: 40px 22px;
+    }
+
+    .success-card h1 {
+        font-size: 25px;
+    }
+
+    .success-card p {
+        font-size: 15px;
+    }
+}
+
+
+/* =====================================================
+   DASHBOARD PEMBELI - DESAIN SESUAI PDF
+===================================================== */
+
+body.page-dashboard-pembeli {
+    background: #faf7f2 !important;
+    color: #19343d;
+    font-family: Arial, sans-serif;
+}
+
+/* Sembunyikan navbar lama hanya di dashboard pembeli */
+body.page-dashboard-pembeli .site-navbar {
+    display: none;
+}
+
+/* Hilangkan batas container Bootstrap */
+body.page-dashboard-pembeli main.container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 !important;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.buyer-dashboard {
+    min-height: calc(100vh - 90px);
+    padding: 65px max(calc((100% - 1350px) / 2), 6%);
+    background: #faf7f2;
+}
+
+/* NAVBAR BARU */
+body.page-dashboard-pembeli::before {
+    content: "";
+    display: block;
+    height: 90px;
+    width: 100%;
+    background: linear-gradient(100deg, #c8eeee, #adc1df);
+}
+
+/* HERO */
+.buyer-hero {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+    margin-bottom: 62px;
+}
+
+.buyer-hero-text h1 {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: #18343e;
+}
+
+.buyer-hero-text p {
+    font-size: 21px;
+    color: #687981;
+    margin-bottom: 38px;
+}
+
+.buyer-search-button {
+    display: inline-block;
+    background: #3d5e7d;
+    color: white;
+    text-decoration: none;
+    padding: 17px 65px;
+    border-radius: 9px;
+    font-size: 19px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.buyer-search-button:hover {
+    background: #294763;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* GAMBAR HERO */
+.buyer-hero-image {
+    width: 100%;
+    min-height: 215px;
+}
+
+.buyer-image-placeholder {
+    min-height: 215px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #9ed5e5, #3d7895);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.buyer-image-placeholder i {
+    font-size: 65px;
+}
+
+/* TIGA LANGKAH */
+.buyer-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.buyer-step-card {
+    background: #ffffff;
+    border-radius: 17px;
+    padding: 25px 29px;
+    min-height: 138px;
+}
+
+.buyer-step-card h2 {
+    color: #405f7e;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.buyer-step-card p {
+    color: #687981;
+    font-size: 17px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .buyer-dashboard {
+        padding: 40px 22px;
+    }
+
+    .buyer-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .buyer-hero-text h1 {
+        font-size: 35px;
+    }
+
+    .buyer-hero-text p {
+        font-size: 17px;
+    }
+
+    .buyer-search-button {
+        padding: 14px 35px;
+    }
+
+    .buyer-steps {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+
+/* =========================================================
+   BERANDA BARU - PEMASARAN IKAN PESISIR MAJENE
+   ========================================================= */
+
+body.page-home {
+    background: #fff;
+    color: #263746;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.home-navbar {
+    background: linear-gradient(100deg, #dff5fb, #78c9e8, #168fc5);
+    padding: 15px 0;
+}
+
+.home-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #073b59;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.home-brand:hover {
+    color: #073b59;
+}
+
+.brand-logo {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: white;
+    color: #087eae;
+    font-weight: 800;
+}
+
+.home-navbar .nav-link {
+    color: #12445e;
+    font-weight: 600;
+    margin: 0 12px;
+}
+
+.home-navbar .nav-link:hover,
+.home-navbar .nav-link.active {
+    color: #fff;
+}
+
+.home-login,
+.home-register {
+    border-radius: 8px;
+    padding: 9px 22px;
+    font-weight: 600;
+}
+
+.home-login {
+    color: #075477;
+    border: 1px solid #075477;
+}
+
+.home-login:hover {
+    background: #075477;
+    color: white;
+}
+
+.home-register {
+    background: #075477;
+    color: white;
+}
+
+.home-register:hover {
+    background: #06364f;
+    color: white;
+}
+
+/* HERO */
+.home-hero {
+    padding: 85px 0;
+    background: #f7fbfd;
+    overflow: hidden;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: #e0f3fa;
+    color: #087eae;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.home-hero h1 {
+    color: #123b52;
+    font-size: clamp(36px, 4.5vw, 55px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.home-hero h1 span {
+    color: #1598c9;
+}
+
+.home-hero p {
+    color: #617582;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.home-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(20, 91, 120, .10);
+    margin-top: 28px;
+    max-width: 540px;
+}
+
+.home-search > i {
+    color: #168fc5;
+    margin-left: 12px;
+    font-size: 20px;
+}
+
+.home-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 12px 4px;
+    color: #263746;
+}
+
+.home-search button {
+    border: none;
+    border-radius: 8px;
+    background: #087eae;
+    color: white;
+    padding: 12px 20px;
+    font-weight: 700;
+}
+
+.home-search button:hover {
+    background: #075477;
+}
+
+.hero-note {
+    color: #64808e;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.hero-note i {
+    color: #1598a0;
+    margin-right: 5px;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    height: 390px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(12, 72, 100, .18);
+}
+
+.hero-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    background: rgba(5, 45, 65, .78);
+    color: white;
+    padding: 13px 16px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+/* LANGKAH PEMESANAN */
+.home-steps {
+    padding: 75px 0 85px;
+    background: white;
+}
+
+.steps-heading {
+    margin-bottom: 42px;
+}
+
+.steps-heading > span {
+    color: #1598c9;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.steps-heading h2 {
+    color: #123b52;
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.steps-heading p {
+    color: #71838d;
+}
+
+.step-card {
+    height: 100%;
+    padding: 32px 26px;
+    border: 1px solid #e7f0f4;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(20, 91, 120, .06);
+    transition: .25s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(20, 91, 120, .12);
+}
+
+.step-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e4f5fb;
+    color: #087eae;
+    border-radius: 15px;
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.step-card h4 {
+    color: #123b52;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.step-card p {
+    color: #71838d;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* BAGIAN BAWAH */
+.home-bottom {
+    padding: 65px 0;
+    background: linear-gradient(110deg, #e1f5fb, #c5eaf7);
+}
+
+.home-bottom h2 {
+    color: #123b52;
+    font-weight: 800;
+}
+
+.home-bottom p {
+    color: #617582;
+}
+
+.home-bottom-button {
+    background: #087eae;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.home-bottom-button:hover {
+    background: #075477;
+    color: white;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 768px) {
+    .home-hero {
+        padding: 55px 0;
+    }
+
+    .home-hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-image-wrapper {
+        height: 270px;
+    }
+
+    .home-search {
+        flex-wrap: wrap;
+    }
+
+    .home-search button {
+        width: 100%;
+    }
+
+    .steps-heading h2 {
+        font-size: 26px;
+    }
+
+    .home-navbar .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .home-navbar .d-flex {
+        margin-top: 12px;
+    }
+}
