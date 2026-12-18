@@ -1,17 +1,16 @@
-
 <style>
-    .admin-sidebar {
+    .pengelola-sidebar {
         width: 255px;
         min-width: 255px;
         min-height: 100vh;
-        background: linear-gradient(180deg, #244b70 0%, #183651 100%);
+        background: linear-gradient(180deg, #315b80 0%, #234665 100%);
         color: #fff;
         padding: 28px 18px;
         display: flex;
         flex-direction: column;
     }
 
-    .as-brand {
+    .ps-brand {
         display: flex;
         align-items: center;
         gap: 12px;
@@ -22,7 +21,7 @@
         font-weight: 800;
     }
 
-    .as-logo {
+    .ps-logo {
         width: 43px;
         height: 43px;
         border-radius: 12px;
@@ -31,10 +30,11 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        font-size: 15px;
         font-weight: 800;
     }
 
-    .as-label {
+    .ps-label {
         color: #b9ccdc;
         font-size: 11px;
         font-weight: 700;
@@ -43,13 +43,13 @@
         margin-bottom: 12px;
     }
 
-    .as-menu {
+    .ps-menu {
         display: flex;
         flex-direction: column;
         gap: 7px;
     }
 
-    .as-menu a, .as-logout {
+    .ps-menu a {
         display: flex;
         align-items: center;
         gap: 13px;
@@ -58,25 +58,33 @@
         color: #e0eaf2;
         text-decoration: none;
         font-size: 14px;
+        font-weight: 500;
+        transition: .2s;
     }
 
-    .as-menu a:hover, .as-logout:hover {
+    .ps-menu a i {
+        font-size: 18px;
+        width: 22px;
+        text-align: center;
+    }
+
+    .ps-menu a:hover {
         background: rgba(255,255,255,.12);
         color: #fff;
     }
 
-    .as-menu a.active {
+    .ps-menu a.active {
         background: #e0f2ed;
         color: #08765f;
         font-weight: 700;
     }
 
-    .as-bottom {
+    .ps-bottom {
         margin-top: auto;
         padding-top: 25px;
     }
 
-    .as-user {
+    .ps-user {
         border-top: 1px solid rgba(255,255,255,.2);
         padding: 20px 8px 15px;
         display: flex;
@@ -84,9 +92,10 @@
         gap: 11px;
     }
 
-    .as-avatar {
+    .ps-avatar {
         width: 39px;
         height: 39px;
+        flex: none;
         border-radius: 50%;
         background: #e0f2ed;
         color: #08765f;
@@ -94,81 +103,148 @@
         align-items: center;
         justify-content: center;
         font-weight: 800;
+        font-size: 13px;
     }
 
-    .as-logout {
+    .ps-user-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .ps-user-role {
+        font-size: 11px;
+        color: #c4d4e1;
+    }
+
+    .ps-logout {
+        display: flex;
+        align-items: center;
+        gap: 13px;
         width: 100%;
+        padding: 12px 14px;
         background: transparent;
         border: 0;
+        border-radius: 10px;
         color: #ffd2cd;
         text-align: left;
-        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
     }
 
-    @media(max-width:850px) {
-        .admin-sidebar {
+    .ps-logout:hover {
+        background: rgba(255,255,255,.12);
+    }
+
+    @media(max-width: 850px) {
+        .pengelola-sidebar {
             width: 100%;
             min-width: 100%;
             min-height: auto;
             padding: 15px;
         }
 
-        .as-brand {
+        .ps-brand {
             padding: 0 5px 15px;
         }
 
-        .as-label, .as-bottom {
+        .ps-label,
+        .ps-bottom {
             display: none;
         }
 
-        .as-menu {
+        .ps-menu {
             flex-direction: row;
             overflow-x: auto;
+            padding-bottom: 5px;
         }
 
-        .as-menu a {
+        .ps-menu a {
             white-space: nowrap;
+            padding: 10px 12px;
         }
     }
+
+    .menu-icon {
+        display: inline-block;
+        width: 25px;
+        font-size: 18px;
+        text-align: center;
+        margin-right: 0px;
+    }
+
 </style>
 
-<aside class="admin-sidebar">
-    <a href="{{ route('admin.dashboard') }}" class="as-brand">
-        <span class="as-logo">IM</span>
-        <span>PEMASARAN IKAN MAJENE</span>
+<aside class="pengelola-sidebar">
+
+    <a href="{{ route('pengelola.dashboard') }}" class="ps-brand">
+        <span class="ps-logo">IM</span>
+        <span>Ikan Majene</span>
     </a>
 
-    <div class="as-label">MENU ADMIN</div>
+    <div class="ps-label">MENU UTAMA</div>
 
-    <nav class="as-menu">
-        <a href="{{ route('admin.dashboard') }}"
-           class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-            <i class="bi bi-grid"></i> Dashboard
+    <nav class="ps-menu">
+
+        <a href="{{ route('pengelola.dashboard') }}"
+           class="{{ request()->routeIs('pengelola.dashboard') ? 'active' : '' }}">
+            <i class="bi bi-grid"></i>
+            Dashboard
         </a>
 
-        <a href="{{ route('admin.pengguna.index') }}"
-           class="{{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}">
-            <i class="bi bi-people"></i> Kelola Pengguna
+        <a href="{{ route('pengelola.ikan.index') }}"
+           class="{{ request()->routeIs('pengelola.ikan.*') ? 'active' : '' }}">
+           <span class="menu-icon">🐟</span>
+           Data Ikan
         </a>
+
+        <a href="{{ route('pengelola.nelayan.index') }}"
+           class="{{ request()->routeIs('pengelola.nelayan.*') ? 'active' : '' }}">
+            <i class="bi bi-people"></i>
+            Data Nelayan
+        </a>
+
+        <a href="{{ route('pengelola.pesanan.index') }}"
+           class="{{ request()->routeIs('pengelola.pesanan.*') ? 'active' : '' }}">
+            <i class="bi bi-receipt"></i>
+            Pesanan Masuk
+        </a>
+
+        <a href="{{ route('profile.edit') }}"
+           class="{{ request()->routeIs('profile.edit') ? 'active' : '' }}">
+            <i class="bi bi-person-circle"></i>
+            Profil
+        </a>
+
     </nav>
 
-    <div class="as-bottom">
-        <div class="as-user">
-            <div class="as-avatar">
-                {{ strtoupper(substr(auth()->user()->nama ?? 'A', 0, 1)) }}
-            </div>
+    <div class="ps-bottom">
+
+        @php
+            $namaPengelola = auth()->user()->nama;
+            $inisial = collect(preg_split('/\s+/', trim($namaPengelola)))
+                ->take(2)
+                ->map(fn($bagian) => mb_substr($bagian, 0, 1))
+                ->implode('');
+        @endphp
+
+        <div class="ps-user">
+            <div class="ps-avatar">{{ $inisial }}</div>
 
             <div>
-                <div>{{ auth()->user()->nama ?? 'Administrator' }}</div>
-                <small>Administrator</small>
+                <div class="ps-user-name">{{ $namaPengelola }}</div>
+                <div class="ps-user-role">Pengelola</div>
             </div>
         </div>
 
-        <form method="POST" action="{{ route('logout') }}">
+        <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" class="as-logout">
-                <i class="bi bi-box-arrow-left"></i> Keluar
+            <button type="submit" class="ps-logout">
+                <i class="bi bi-box-arrow-left"></i>
+                Keluar
             </button>
         </form>
+
     </div>
+
 </aside>
