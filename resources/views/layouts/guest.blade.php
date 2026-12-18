@@ -11,9 +11,7 @@
 </head>
 
 <body class="{{ request()->routeIs('home') ? 'page-home' : '' }}">
-    @if (!request()->routeIs('home'))
-        @include('partials.navbar')
-    @endif
+    @include('partials.navbar')
 
     @if (session('success') || session('error') || $errors->any())
         <div class="container mt-3">@include('partials.alerts')</div>
@@ -22,7 +20,7 @@
     @yield('content')
 
   @if (!request()->routeIs('home'))
-    <footer>
+    <footer style="background:  linear-gradient(110deg, #e1f5fb, #c5eaf7); color: black; padding: 35px 0;">
         <div class="container text-center">
             <h5 class="fw-bold">
                 <i class="bi bi-water"></i> Pemasaran Ikan Pesisir Majene

@@ -11,32 +11,71 @@ class NelayanController extends Controller
 {
     public function index()
     {
-        $nelayans = Nelayan::where('id_pengelola', Auth::id())->latest()->paginate(10);
+        $nelayans = Nelayan::where('id_pengelola', Auth::id())
+            ->withCount('ikans')
+            ->latest()
+            ->paginate(10);
+
         return view('roles.pengelola.nelayan.index', compact('nelayans'));
     }
-    public function store(Request $r)
+
+    public function store(Request $request)
     {
-        $d = $r->validate(['nama_nelayan' => 'required|string|max:100', 'alamat' => 'required|string|max:1000', 'no_kontak' => 'required|string|max:20']);
-        $d['id_pengelola'] = Auth::id();
-        Nelayan::create($d);
-        return back()->with('success', 'Nelayan ditambahkan.');
+        $data = $request->validate([
+            'nama_nelayan' => 'required|string|max:100',
+            'alamat' => 'required|string|max:1000',
+            'no_kontak' => 'required|string|max:20',
+        ]);
+
+        $data['id_pengelola'] = Auth::id();
+
+        Nelayan::create($data);
+
+        return redirect()->route('pengelola.nelayan.index')
+            ->with('success', 'Nelayan berhasil ditambahkan.');
     }
-    public function update(Request $r, Nelayan $nelayan)
+
+    public function update(Request $request, Nelayan $nelayan)
     {
         $this->own($nelayan);
-        $d = $r->validate(['nama_nelayan' => 'required|string|max:100', 'alamat' => 'required|string|max:1000', 'no_kontak' => 'required|string|max:20']);
-        $nelayan->update($d);
-        return back()->with('success', 'Data nelayan diperbarui.');
+
+        $data = $request->validate([
+            'nama_nelayan' => 'required|string|max:100',
+            'alamat' => 'required|string|max:1000',
+            'no_kontak' => 'required|string|max:20',
+        ]);
+
+        $nelayan->update($data);
+
+        return redirect()->route('pengelola.nelayan.index')
+            ->with('success', 'Data nelayan berhasil diperbarui.');
     }
+
     public function destroy(Nelayan $nelayan)
     {
         $this->own($nelayan);
-        if ($nelayan->ikans()->exists()) return back()->with('error', 'Nelayan tidak dapat dihapus karena masih digunakan oleh data ikan.');
+
+        $jumlahIkan = $nelayan->ikans()->count();
+
+        if ($jumlahIkan > 0) {
+            return redirect()->route('pengelola.nelayan.index')
+                ->with('hapus_ditolak', [
+                    'nama' => $nelayan->nama_nelayan,
+                    'jumlah' => $jumlahIkan,
+                ]);
+        }
+
         $nelayan->delete();
-        return back()->with('success', 'Data nelayan dihapus.');
+
+        return redirect()->route('pengelola.nelayan.index')
+            ->with('success', 'Data nelayan berhasil dihapus.');
     }
-    private function own(Nelayan $n)
+
+    private function own(Nelayan $nelayan)
     {
-        abort_unless((int)$n->id_pengelola === (int)Auth::id(), 404);
+        abort_unless(
+            (int) $nelayan->id_pengelola === (int) Auth::id(),
+            404
+        );
     }
 }

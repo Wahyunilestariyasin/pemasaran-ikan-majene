@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Mail;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IkanController;
+use App\Http\Controllers\Pengelola\KeuanganController;
 use App\Http\Controllers\Pembeli\KatalogController as PembeliKatalogController;
 use App\Http\Controllers\Pembeli\PesananController as PembeliPesananController;
 use App\Http\Controllers\Pembeli\DashboardController as PembeliDashboardController;
@@ -16,13 +17,18 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\PenggunaController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/pilih-login', [HomeController::class, 'pilihLogin'])->name('pilih-login');
 Route::get('/pilih-peran', [HomeController::class, 'pilihPeran'])->name('pilih-peran');
 Route::get('/katalog', [IkanController::class, 'index'])->name('katalog');
 Route::get('/ikan/{ikan}', [IkanController::class, 'show'])->name('ikan.show');
 
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.process');
+    Route::get('/login', [AuthController::class, 'showLogin'])->defaults('role', 'pembeli')->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->defaults('role', 'pembeli')->name('login.process');
+    Route::get('/login/pengelola', [AuthController::class, 'showLoginPengelola'])->defaults('role', 'pengelola')->name('login.pengelola');
+    Route::post('/login/pengelola', [AuthController::class, 'login'])->defaults('role', 'pengelola')->name('login.pengelola.process');
+    Route::get('/' . config('admin.login_path'), [AuthController::class, 'showLoginAdmin'])->name('login.admin');
+    Route::post('/' . config('admin.login_path'), [AuthController::class, 'login'])->name('login.admin.process');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::get('/register/verify', [AuthController::class, 'showVerifyRegistrationOtp'])->name('register.otp.show');
     Route::post('/register/verify', [AuthController::class, 'verifyRegistrationOtp'])->name('register.otp.verify');
@@ -63,6 +69,7 @@ Route::prefix('pengelola')->name('pengelola.')->middleware(['auth', 'role:pengel
     Route::get('/pesanan', [PengelolaPesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [PengelolaPesananController::class, 'show'])->name('pesanan.show');
     Route::patch('/pesanan/{pesanan}', [PengelolaPesananController::class, 'update'])->name('pesanan.update');
+    Route::get('/keuangan', [KeuanganController::class, 'index'])->name('keuangan.index');
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {

@@ -16,9 +16,19 @@ use Throwable;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    public function showLogin(string $role = 'pembeli')
     {
-        return view('auth.login');
+        abort_unless(
+            in_array($role, ['pembeli', 'pengelola', 'admin']),
+            404
+        );
+
+        return view('auth.login-' . $role);
+    }
+
+    public function showLoginPengelola()
+    {
+        return view('auth.login-pengelola');
     }
 
     public function showRegister()
@@ -307,6 +317,7 @@ class AuthController extends Controller
     |--------------------------------------------------------------------------
     */
 
+   
     public function login(Request $request)
     {
         $data = $request->validate([
@@ -322,12 +333,28 @@ class AuthController extends Controller
 
         $user = Pengguna::where($field, $identifier)->first();
 
+        // Periksa email/username dan password.
         if (!$user || !Hash::check($data['password'], $user->password)) {
             return back()->withErrors([
                 'email_or_username' => 'Email/username atau kata sandi salah.'
             ])->onlyInput('email_or_username');
         }
 
+        // Tentukan jenis akun berdasarkan halaman login.
+        $expectedRole = match (true) {
+            $request->routeIs('login.pengelola.process') => 'pengelola',
+            $request->routeIs('login.admin.process') => 'admin',
+            default => 'pembeli',
+        };
+
+        // Pastikan akun sesuai dengan halaman login.
+        if ($user->role !== $expectedRole) {
+            return back()->withErrors([
+                'email_or_username' => 'Akun tidak sesuai dengan halaman login ini.'
+            ])->onlyInput('email_or_username');
+        }
+
+        // Periksa status akun.
         if ($user->status_akun !== 'aktif') {
             $messages = [
                 'menunggu_persetujuan' => 'Akun Pengelola Anda masih menunggu persetujuan Admin.',
@@ -341,6 +368,7 @@ class AuthController extends Controller
             ])->onlyInput('email_or_username');
         }
 
+        // Login berhasil.
         Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
 
@@ -350,10 +378,11 @@ class AuthController extends Controller
             'admin' => redirect()->intended(route('admin.dashboard')),
             default => tap(
                 redirect()->route('login'),
-                fn() => Auth::logout()
+                fn () => Auth::logout()
             ),
         };
     }
+
 
     /*
     |--------------------------------------------------------------------------
@@ -378,6 +407,7 @@ class AuthController extends Controller
     |--------------------------------------------------------------------------
     */
 
+    
     public function editProfile()
     {
         return view('auth.profile');
@@ -388,24 +418,30 @@ class AuthController extends Controller
         $user = $request->user();
 
         $rules = [
-            'nama' => 'required|string|max:100',
-            'no_whatsapp' => 'required|string|max:20'
+            'nama' => ['required', 'string', 'max:100'],
         ];
 
+        if (in_array($user->role, ['pembeli', 'pengelola'])) {
+            $rules['no_whatsapp'] = ['required', 'string', 'max:20'];
+        }
+
         if ($user->role === 'pengelola') {
-            $rules['nama_titik_kumpul'] = 'required|string|max:150';
-            $rules['lokasi'] = 'required|string|max:500';
+            $rules['nama_titik_kumpul'] = ['required', 'string', 'max:150'];
+            $rules['lokasi'] = ['required', 'string', 'max:500'];
         }
 
         if ($request->filled('password')) {
-            $rules['password'] = 'required|string|min:8|confirmed';
-            $rules['password_lama'] = 'required|current_password';
+            $rules['password'] = ['required', 'string', 'min:8', 'confirmed'];
+            $rules['password_lama'] = ['required', 'current_password'];
         }
 
         $data = $request->validate($rules);
 
         $user->nama = $data['nama'];
-        $user->no_whatsapp = $data['no_whatsapp'];
+
+        if (in_array($user->role, ['pembeli', 'pengelola'])) {
+            $user->no_whatsapp = $data['no_whatsapp'];
+        }
 
         if ($user->role === 'pengelola') {
             $user->nama_titik_kumpul = $data['nama_titik_kumpul'];
@@ -420,6 +456,7 @@ class AuthController extends Controller
 
         return back()->with('success', 'Profil berhasil diperbarui.');
     }
+
 
     /*
     |--------------------------------------------------------------------------
@@ -482,5 +519,10 @@ class AuthController extends Controller
         return $status === Password::PASSWORD_RESET
             ? redirect()->route('login')->with('success', __($status))
             : back()->withErrors(['email' => __($status)]);
+    }
+
+    public function showLoginAdmin()
+    {
+        return view('auth.login-admin');
     }
 }
