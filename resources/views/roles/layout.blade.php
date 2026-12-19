@@ -74,7 +74,11 @@
 
     @else
 
-        @include('partials.navbar')
+        @if (request()->routeIs('pembeli.*', 'ikan.show', 'profile.*') && auth()->check() && auth()->user()->role === 'pembeli')
+            @include('partials.navbar-pembeli')
+        @else
+            @include('partials.navbar')
+        @endif
 
         <main class="container py-4">
 

@@ -24,6 +24,9 @@ class IkanController extends Controller
     {
         $ikan->load(['pengelola', 'nelayan']);
         $role = Auth::check() ? strtolower(Auth::user()->role) : null;
+        if ($role === 'pembeli') {
+            return view('roles.pembeli.pesanan.show', compact('ikan'));
+        }
         $kembali = match ($role) {
             null => route('katalog'),
             'pembeli' => route('pembeli.katalog'),

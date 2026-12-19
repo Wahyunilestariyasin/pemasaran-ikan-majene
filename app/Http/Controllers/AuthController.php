@@ -317,7 +317,7 @@ class AuthController extends Controller
     |--------------------------------------------------------------------------
     */
 
-   
+
     public function login(Request $request)
     {
         $data = $request->validate([
@@ -378,7 +378,7 @@ class AuthController extends Controller
             'admin' => redirect()->intended(route('admin.dashboard')),
             default => tap(
                 redirect()->route('login'),
-                fn () => Auth::logout()
+                fn() => Auth::logout()
             ),
         };
     }
@@ -407,9 +407,13 @@ class AuthController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    
+
     public function editProfile()
     {
+        if (strtolower(Auth::user()->role) === 'pembeli') {
+            return view('roles.pembeli.profil');
+        }
+
         return view('auth.profile');
     }
 

@@ -12,16 +12,18 @@ class PesananController extends Controller
 {
     private const STATUS_AKTIF = ['Menunggu Konfirmasi', 'Dikonfirmasi'];
     private const STATUS_RIWAYAT = ['Selesai', 'Ditolak', 'Dibatalkan', 'Kedaluwarsa', 'Gagal'];
+    private const STATUS_SEMUA = [...self::STATUS_AKTIF, ...self::STATUS_RIWAYAT];
 
-    /** Pesanan Saya: pesanan yang masih berjalan. */
+    /** Pesanan Saya: semua pesanan (aktif dan riwayat) dalam satu halaman. */
     public function index(Request $request)
     {
-        return $this->daftar($request, self::STATUS_AKTIF, 'Pesanan Saya', 'Pesanan yang sedang berjalan.', 'pembeli.pesanan.index');
+        return $this->daftar($request, self::STATUS_SEMUA, 'Pesanan Saya', 'Pantau status pesanan Anda.', 'pembeli.pesanan.index');
     }
-    /** Riwayat Pesanan: pesanan yang sudah selesai / berakhir. */
-    public function riwayat(Request $request)
+
+    /** Rute lama dipertahankan agar tautan lama tidak rusak. */
+    public function riwayat()
     {
-        return $this->daftar($request, self::STATUS_RIWAYAT, 'Riwayat Pesanan', 'Pesanan yang sudah selesai atau berakhir.', 'pembeli.riwayat');
+        return redirect()->route('pembeli.pesanan.index');
     }
     private function daftar(Request $request, array $statuses, string $judul, string $keterangan, string $routeName)
     {

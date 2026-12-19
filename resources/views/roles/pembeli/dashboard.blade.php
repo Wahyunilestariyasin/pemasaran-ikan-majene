@@ -17,10 +17,14 @@
         </div>
 
         <div class="buyer-hero-image">
-            <div class="buyer-image-placeholder">
-                <i class="bi bi-water"></i>
-                <span>Nelayan Pesisir Majene</span>
-            </div>
+            @if (file_exists(public_path('images/hero-nelayan.jpg')))
+                <img src="{{ asset('images/hero-nelayan.jpg') }}" alt="Nelayan pesisir Majene">
+            @else
+                <div class="buyer-image-placeholder">
+                    <i class="bi bi-water"></i>
+                    <span>Nelayan Pesisir Majene</span>
+                </div>
+            @endif
         </div>
     </section>
 

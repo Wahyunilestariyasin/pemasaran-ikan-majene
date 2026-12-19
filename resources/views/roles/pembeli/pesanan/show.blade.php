@@ -1,43 +1,110 @@
-@extends('roles.layout') @section('title', 'Detail Pesanan') @section('content')<h3>
-    Detail Pesanan #{{ $pesanan->id_pesanan }}</h3>
-<div class="card card-body mb-3">
-    <p><b>Ikan:</b> {{ $pesanan->ikan->nama_ikan }}</p>
-    <p><b>Jumlah:</b> {{ $pesanan->jumlah_kg }} kg</p>
-    <p><b>Harga satuan:</b> Rp {{ number_format($pesanan->harga_satuan, 0, ',', '.') }}</p>
-    <p><b>Total:</b> Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</p>
-    <p><b>Status:</b> <span id="status-pesanan">{{ $pesanan->status_pesanan }}</span></p>
-    @if ($pesanan->status_pesanan === 'Menunggu Konfirmasi')
-        <p>Batas konfirmasi: {{ $pesanan->batas_konfirmasi->format('d/m/Y H:i:s') }}</p>
-        <form method="POST" action="{{ route('pembeli.pesanan.cancel', $pesanan) }}"
-            onsubmit="return confirm('Batalkan pesanan ini?')">@csrf<button class="btn btn-outline-danger">Batalkan
-                Pesanan</button></form>
-        @endif @if ($kontakTersedia)@php($wa = preg_replace('/\D/', '', $pesanan->ikan->pengelola->no_whatsapp ?? ''))
-            @if (str_starts_with($wa, '0'))
-                @php($wa = '62' . substr($wa, 1))
+@extends('roles.layout')
+@section('title', $ikan->nama_ikan)
+@section('body_class', 'page-ikan-pembeli')
+
+@section('content')
+@php
+    $stok = (float) $ikan->stok;
+    $habis = $stok < 0.5;
+    $kg = fn ($v) => rtrim(rtrim(number_format((float) $v, 2, ',', '.'), '0'), ',');
+    $kata = \Illuminate\Support\Str::of($ikan->nama_ikan)->replaceMatches('/^ikan\s+/i', '')->before(' ')->upper();
+    $awal = $habis ? 0 : (float) old('jumlah_kg', min(2, floor($stok * 2) / 2));
+@endphp
+
+<div class="ip-wrap">
+    <div class="ip-grid">
+
+        {{-- KOLOM KIRI --}}
+        <div class="ip-kiri">
+            @if ($ikan->foto)
+                <img class="ip-foto" src="{{ asset('storage/' . $ikan->foto) }}" alt="{{ $ikan->nama_ikan }}">
+            @else
+                <div class="ip-foto ip-foto-kosong"><i class="bi bi-image"></i><span>Foto belum tersedia</span></div>
             @endif
-            <hr>
-            <h5>Kontak Pengelola</h5>
-            <p>{{ $pesanan->ikan->pengelola->nama }} — {{ $pesanan->ikan->pengelola->nama_titik_kumpul }}</p>
-            <p>{{ $pesanan->ikan->pengelola->lokasi }}</p><a class="btn btn-success" target="_blank" rel="noopener"
-            href="https://wa.me/{{ $wa }}">WhatsApp Pengelola</a>@else<p class="text-muted">Kontak
-                Pengelola hanya tersedia setelah pesanan dikonfirmasi.</p>
-        @endif
+
+            <div class="ip-info">
+                <div class="ip-info-card">
+                    <small>Titik Kumpul</small>
+                    <strong>{{ $ikan->pengelola?->nama_titik_kumpul ?? 'Belum tersedia' }}</strong>
+                    <p>{{ $ikan->pengelola?->lokasi ?? 'Lokasi belum tersedia' }}</p>
+                </div>
+                <div class="ip-info-card">
+                    <small>Nelayan Penyedia</small>
+                    <strong>{{ $ikan->nelayan?->nama_nelayan ?? 'Belum tersedia' }}</strong>
+                    <p>{{ $ikan->nelayan?->alamat ?? 'Alamat belum tersedia' }}</p>
+                </div>
+            </div>
+
+            <p class="ip-kontak">Kontak Pengelola tersedia setelah pesanan dikonfirmasi.</p>
+        </div>
+
+        {{-- KOLOM KANAN --}}
+        <div class="ip-kanan">
+            <div>
+                @if ($habis)
+                    <div class="ip-habis">Ikan ini sudah tidak tersedia</div>
+                @endif
+
+                <div class="ip-kategori">{{ strtoupper($ikan->jenis_ikan) }} · {{ $kata }}</div>
+                <h1 class="ip-nama">{{ $ikan->nama_ikan }}</h1>
+                <p class="ip-stok">{{ $ikan->jenis_ikan }} · {{ $habis ? 'Stok habis' : 'Stok tersedia ' . $kg($stok) . ' kg' }}</p>
+                <div class="ip-harga {{ $habis ? 'mati' : '' }}">Rp {{ number_format((float) $ikan->harga_per_kg, 0, ',', '.') }} / kg</div>
+                <p class="ip-deskripsi">{{ $ikan->deskripsi ?: 'Informasi ikan belum tersedia.' }}</p>
+            </div>
+
+            <form method="POST" action="{{ route('pembeli.pesanan.store') }}" class="ip-panel">
+                @csrf
+                <input type="hidden" name="id_ikan" value="{{ $ikan->id_ikan }}">
+                <input type="hidden" name="jumlah_kg" id="jumlah_kg" value="{{ $awal }}">
+
+                <div class="ip-label">Jumlah (kg)</div>
+                <div class="ip-qty">
+                    <button type="button" id="kurang-jumlah" aria-label="Kurangi" @disabled($habis)>−</button>
+                    <div class="ip-qty-nilai" id="tampil-jumlah">{{ $habis ? '0' : '' }}</div>
+                    <button type="button" id="tambah-jumlah" aria-label="Tambah" @disabled($habis)>+</button>
+                </div>
+                <p class="ip-qty-note">Minimal 0,5 kg, kelipatan 0,5 kg</p>
+
+                <div class="ip-total">
+                    <span>Perkiraan total</span>
+                    <strong id="perkiraan-total">{{ $habis ? '—' : 'Rp 0' }}</strong>
+                </div>
+
+                <button type="submit" class="ip-pesan" @disabled($habis)>Pesan Sekarang</button>
+                <p class="ip-pesan-note">
+                    {{ $habis ? 'Ikan ini sudah tidak tersedia. Coba ikan lain dari katalog.' : 'Pesanan menunggu konfirmasi Pengelola dalam 1 jam.' }}
+                </p>
+            </form>
+        </div>
+    </div>
 </div>
-<h5>Riwayat Status</h5>
-<ul>
-    @foreach ($pesanan->riwayat as $r)
-        <li>{{ $r->tanggal_perubahan->format('d/m/Y H:i') }} — {{ $r->status_lama ?? 'Dibuat' }} →
-            {{ $r->status_baru }} {{ $r->keterangan ? '(' . $r->keterangan . ')' : '' }}</li>
-    @endforeach
-</ul>@endsection @push('scripts')
+@endsection
+
+@unless ($habis)
+@push('scripts')
 <script>
-    setInterval(async () => {
-        try {
-            const r = await fetch('{{ route('pembeli.pesanan.status', $pesanan) }}');
-            const d = await r.json();
-            document.getElementById('status-pesanan').textContent = d.status;
-            if (d.status !== 'Menunggu Konfirmasi') location.reload();
-        } catch (e) {}
-    }, 30000);
+    (function () {
+        const harga = {{ (float) $ikan->harga_per_kg }};
+        const stok = {{ $stok }};
+        const input = document.getElementById('jumlah_kg');
+        const tampil = document.getElementById('tampil-jumlah');
+        const total = document.getElementById('perkiraan-total');
+        let nilai = parseFloat(input.value) || 0.5;
+
+        function render() {
+            input.value = String(nilai);
+            tampil.textContent = new Intl.NumberFormat('id-ID').format(nilai) + ' kg';
+            total.textContent = 'Rp ' + new Intl.NumberFormat('id-ID').format(nilai * harga);
+        }
+
+        document.getElementById('kurang-jumlah').addEventListener('click', () => {
+            nilai = Math.max(0.5, nilai - 0.5); render();
+        });
+        document.getElementById('tambah-jumlah').addEventListener('click', () => {
+            if (nilai + 0.5 <= stok) { nilai += 0.5; render(); }
+        });
+        render();
+    })();
 </script>
 @endpush
+@endunless
