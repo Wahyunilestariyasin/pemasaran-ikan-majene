@@ -55,7 +55,7 @@ php artisan serve
 
 Buka http://127.0.0.1:8000.
 
-Admin http://127.0.0.1:8000/panel-ikan-majene-x7k92
+Admin http://127.0.0.1:8000/panel-admin
 Foto ikan disimpan di `storage/app/public`, sehingga `php artisan storage:link` wajib dijalankan.
 
 ## Pemecahan masalah

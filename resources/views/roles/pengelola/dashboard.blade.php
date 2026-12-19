@@ -12,10 +12,7 @@
     }
 
     .pd-dashboard-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 320px;
-        gap: 30px;
-        align-items: start;
+        width: 100%;
     }
 
     .pd-main h1 {
@@ -131,95 +128,10 @@
         color: #8a6a21;
     }
 
-    .pd-profile {
-        background: #fff;
-        border: 1px solid #e5ded3;
-        border-radius: 18px;
-        padding: 22px;
-    }
-
-    .pd-profile-top {
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        margin-bottom: 8px;
-    }
-
-    .pd-avatar {
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        background: #08765f;
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 15px;
-        font-weight: 700;
-        flex: none;
-    }
-
-    .pd-profile-name {
-        font-size: 16px;
-        font-weight: 800;
-        line-height: 1.3;
-        color: #193540;
-    }
-
-    .pd-role {
-        display: inline-block;
-        margin-top: 7px;
-        background: #e1f2ed;
-        color: #08765f;
-        border-radius: 12px;
-        padding: 6px 15px;
-        font-size: 12px;
-        font-weight: 700;
-    }
-
-    .pd-email {
-        font-size: 13px;
-        color: #65777d;
-        margin: 8px 0 15px;
-        overflow-wrap: anywhere;
-    }
-
-    .pd-profile-link {
-        display: block;
-        border-top: 1px solid #e8e1d8;
-        padding: 12px 0;
-        color: #263f49;
-        text-decoration: none;
-        font-size: 14px;
-    }
-
-    .pd-logout {
-        border: 0;
-        border-top: 1px solid #e8e1d8;
-        background: transparent;
-        width: 100%;
-        padding: 12px 0 0;
-        text-align: left;
-        color: #c3261c;
-        font-size: 14px;
-        font-weight: 700;
-    }
-
     .pd-empty {
         text-align: center;
         color: #718087;
         padding: 28px 10px !important;
-    }
-
-    @media(max-width: 1150px) {
-        .pd-dashboard-grid {
-            grid-template-columns: 1fr;
-            gap: 25px;
-        }
-
-        .pd-profile {
-            max-width: 100%;
-        }
     }
 
     @media(max-width: 650px) {
@@ -354,54 +266,6 @@
         </div>
 
     </section>
-
-    <aside class="pd-profile">
-
-        @php
-            $namaPengelola = auth()->user()->nama;
-
-            $inisial = collect(
-                preg_split('/\s+/', trim($namaPengelola))
-            )->take(2)->map(
-                fn ($bagian) => mb_substr($bagian, 0, 1)
-            )->implode('');
-        @endphp
-
-        <div class="pd-profile-top">
-
-            <div class="pd-avatar">
-                {{ $inisial }}
-            </div>
-
-            <div>
-                <div class="pd-profile-name">
-                    {{ $namaPengelola }}
-                </div>
-
-                <span class="pd-role">
-                    Pengelola
-                </span>
-            </div>
-
-        </div>
-
-        <div class="pd-email">
-            {{ auth()->user()->email }}
-        </div>
-
-        <a href="{{ route('profile.edit') }}" class="pd-profile-link">
-            Panel pengelola
-        </a>
-
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-
-            <button type="submit" class="pd-logout">
-                Keluar
-            </button>
-        </form>
-
-    </aside>
 
 </div>
 
