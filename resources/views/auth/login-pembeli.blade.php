@@ -35,7 +35,7 @@
             min-height: 100vh;
             background:
                 linear-gradient(rgba(20, 38, 43, .12), rgba(20, 38, 43, .18)),
-                url("{{ asset('images/foto-nelayan-majene.png') }}") center/cover no-repeat;
+                url("{{ asset('images/foto-nelayan-majene.jpeg') }}") center/cover no-repeat;
             padding: 40px;
             display: flex;
             align-items: flex-end;

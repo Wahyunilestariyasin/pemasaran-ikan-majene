@@ -41,7 +41,7 @@
 
             <div class="col-lg-6">
                 <div class="hero-image-wrapper">
-                    <img src="{{ asset('images/foto-nelayan-majene.png') }}"
+                    <img src="{{ asset('images/foto-nelayan-majene.jpeg') }}"
                         alt="Nelayan pesisir Majene sedang melaut">
                     <div class="image-caption">
                         <i class="bi bi-geo-alt-fill"></i>
