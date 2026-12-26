@@ -17,8 +17,8 @@
         </div>
 
         <div class="buyer-hero-image">
-            @if (file_exists(public_path('images/hero-nelayan.jpg')))
-                <img src="{{ asset('images/hero-nelayan.jpg') }}" alt="Nelayan pesisir Majene">
+            @if (file_exists(public_path('images/foto-nelayan-majene.jpeg')))
+                <img src="{{ asset('images/foto-nelayan-majene.jpeg') }}" alt="Nelayan pesisir Majene">
             @else
                 <div class="buyer-image-placeholder">
                     <i class="bi bi-water"></i>

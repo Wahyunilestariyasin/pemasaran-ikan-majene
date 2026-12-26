@@ -17,5 +17,8 @@ class Nelayan extends Model
         'alamat',
         'no_kontak',
     ];
-    public function ikans(): HasMany { return $this->hasMany(Ikan::class, 'id_nelayan', 'id_nelayan'); }
+    public function ikans(): HasMany
+    {
+        return $this->hasMany(Ikan::class, 'id_nelayan', 'id_nelayan');
+    }
 }
